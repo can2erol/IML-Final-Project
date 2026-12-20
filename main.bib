@@ -1,9 +1,12 @@
 @STRING{confICML = "Proc. Int. Conf. on Machine Learning (ICML)"}
 @STRING{confICLR = "Int. Conf. on Learning Representations (ICLR)"}
 @STRING{confNEU = "Proc. Advances in Neural Information Processing Systems (NeurIPS)"}
+@STRING{confAAAI = "Proc. AAAI Conf. on Artificial Intelligence"}
+@STRING{confAAMAS = "Proc. Int. Conf. on Autonomous Agents and Multiagent Systems (AAMAS)"}
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Template placeholder examples (kept so template sample lines compile cleanly)
+% Template placeholder examples (kept so template sample lines compile cleanly;
+% safe to delete once you replace the template placeholder text in main.tex)
 
 @article{hochreiter1997long,
   author  = {Hochreiter, Sepp and Schmidhuber, J{\"u}rgen},
@@ -26,7 +29,7 @@
 }
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Core CARL RL & Economic Theory References
+% 1. Economic Theory, Markov Games & Social Dilemmas
 
 @book{ricardo1817principles,
   author    = {Ricardo, David},
@@ -35,6 +38,45 @@
   address   = {London},
   year      = {1817},
 }
+
+@inproceedings{littman1994markov,
+  author    = {Littman, Michael L.},
+  title     = {Markov Games as a Framework for Multi-Agent Reinforcement Learning},
+  booktitle = confICML,
+  pages     = {157--163},
+  year      = {1994},
+}
+
+@article{fehr1999theory,
+  author  = {Fehr, Ernst and Schmidt, Klaus M.},
+  title   = {A Theory of Fairness, Competition, and Cooperation},
+  journal = {The Quarterly Journal of Economics},
+  volume  = {114},
+  number  = {3},
+  pages   = {817--868},
+  year    = {1999},
+}
+
+@inproceedings{leibo2017multi,
+  author    = {Leibo, Joel Z. and Zambaldi, Vinicius and Lanctot, Marc and Marecki, Janusz and Graepel, Thore},
+  title     = {Multi-Agent Reinforcement Learning in Sequential Social Dilemmas},
+  booktitle = confAAMAS,
+  pages     = {464--473},
+  year      = {2017},
+}
+
+@article{zheng2022ai,
+  author  = {Zheng, Stephan and Trott, Alexander and Srinivasa, Sunil and Parkes, David C. and Socher, Richard},
+  title   = {The {AI} Economist: Taxation Policy Design via Two-Level Deep Multiagent Reinforcement Learning},
+  journal = {Science Advances},
+  volume  = {8},
+  number  = {18},
+  pages   = {eabk2607},
+  year    = {2022},
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 2. Core RL Paradigms (REINFORCE, DQN / Double DQN, PPO / GAE)
 
 @article{williams1992simple,
   author  = {Williams, Ronald J.},
@@ -46,12 +88,12 @@
   year    = {1992},
 }
 
-@inproceedings{tan1993multi,
-  author    = {Tan, Ming},
-  title     = {Multi-Agent Reinforcement Learning: Independent vs.\ Cooperative Agents},
-  booktitle = confICML,
-  pages     = {330--337},
-  year      = {1993},
+@book{sutton2018reinforcement,
+  author    = {Sutton, Richard S. and Barto, Andrew G.},
+  title     = {Reinforcement Learning: An Introduction},
+  edition   = {2nd},
+  publisher = {MIT Press},
+  year      = {2018},
 }
 
 @article{mnih2015human,
@@ -67,7 +109,7 @@
 @inproceedings{hasselt2016deep,
   author    = {Van Hasselt, Hado and Guez, Arthur and Silver, David},
   title     = {Deep Reinforcement Learning with Double {Q}-Learning},
-  booktitle = {Proc. AAAI Conf. on Artificial Intelligence},
+  booktitle = confAAAI,
   volume    = {30},
   year      = {2016},
 }
@@ -84,6 +126,57 @@
   title   = {Proximal Policy Optimization Algorithms},
   journal = {arXiv preprint arXiv:1707.06347},
   year    = {2017},
+}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% 3. Multi-Agent Non-Stationarity, Action Masking, Factorization & Evaluation
+
+@inproceedings{tan1993multi,
+  author    = {Tan, Ming},
+  title     = {Multi-Agent Reinforcement Learning: Independent vs.\ Cooperative Agents},
+  booktitle = confICML,
+  pages     = {330--337},
+  year      = {1993},
+}
+
+@inproceedings{foerster2017stabilising,
+  author    = {Foerster, Jakob and Nardelli, Nantas and Farquhar, Gregory and Afouras, Triantafyllos and Torr, Philip H. S. and Kohli, Pushmeet and Whiteson, Shimon},
+  title     = {Stabilising Experience Replay for Deep Multi-Agent Reinforcement Learning},
+  booktitle = confICML,
+  pages     = {1146--1155},
+  year      = {2017},
+}
+
+@inproceedings{gupta2017cooperative,
+  author    = {Gupta, Jayesh K. and Egorov, Maxim and Kochenderfer, Mykel},
+  title     = {Cooperative Multi-Agent Control Using Deep Reinforcement Learning},
+  booktitle = {Autonomous Agents and Multiagent Systems (AAMAS Workshops)},
+  pages     = {66--83},
+  year      = {2017},
+}
+
+@inproceedings{hu2020other,
+  author    = {Hu, Hengyuan and Lerer, Adam and Peysakhovich, Alex and Foerster, Jakob},
+  title     = {``{Other-Play}'' for Zero-Shot Coordination},
+  booktitle = confICML,
+  pages     = {4399--4410},
+  year      = {2020},
+}
+
+@inproceedings{huang2022closer,
+  author    = {Huang, Shengyi and Onta{\~n}{\'o}n, Santiago},
+  title     = {A Closer Look at Invalid Action Masking in Policy Gradient Algorithms},
+  booktitle = {Proc. Int. FLAIRS Conf.},
+  volume    = {35},
+  year      = {2022},
+}
+
+@inproceedings{tavakoli2018action,
+  author    = {Tavakoli, Arash and Pardo, Fabio and Kormushev, Petar},
+  title     = {Action Branching Architectures for Deep Reinforcement Learning},
+  booktitle = confAAAI,
+  volume    = {32},
+  year      = {2018},
 }
 
 @inproceedings{agarwal2021deep,
