@@ -1,0 +1,274 @@
+\documentclass{article}
+\PassOptionsToPackage{numbers, compress}{natbib}
+
+\usepackage[main, final]{cpsc_7770}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx} % Required for including images
+\usepackage{enumitem}
+
+\definecolor{darkblue}{rgb}{0, 0, 0.5}
+\hypersetup{colorlinks=true, citecolor=darkblue, linkcolor=darkblue, urlcolor=darkblue}
+
+\input{math_commands.tex}
+
+\title{CARL: Collaborative Agent Reinforcement Learning}
+
+\author{%
+ Can Erol \hspace{5pt}
+ Sohan Bendre \hspace{5pt}
+ Cutter Renowden
+}
+
+\begin{document}
+
+
+\maketitle
+
+\section{Introduction}
+
+Lay out the motivation for the paper, the intuition behind the proposed method, giving a little peek into the thought process that went into it.
+
+\section{General Instructions and Recommendations}
+\textbf{Reminders}:
+\begin{itemize}
+\item The expected length for this report is 3-4 pages in the main text (including the title page).
+\item If you wish to report more results or details, please include them in the appendix. You can provide up to four additional pages of appendices (e.g., an appendix may also be relevant if four pages are not enough to include contributions from all group members).
+\item There is no page limitation for the references.
+\item Please include one section on contributions if the project was conducted in a group, and another one on the usage of AI tools (such as ChatGPT and Claude Code) if you used any of these tools. These are very important sections that will be duly evaluated, but they do NOT count towards the 3-4 page requirement.
+\end{itemize}
+
+\textbf{Recommendation}:
+\begin{itemize}
+\item Using an AI tool to write the report text itself is highly discouraged! (both due to the potentially low quality of the output and because it sidesteps an opportunity for original/effective writing!).
+\item Simple report structure is recommended, e.g., with sections for Introduction, Method, Experimental Results, Conclusion. If the space is limited, please feel free to expand more on Related Work in the appendix, even though all the crucial references must be cited in the main text.
+\item For equations, the bold font is recommended for vectors and matrices. Through the attached ``math\_commands'' file, this template supports simple commands for that, such as $\va_t \in \mathbb{R}^{8}$ and $\mW_t \in \mathbb{R}^{2\times2}$ whereas $\alpha \in \mathbb{R}$.
+\item For citations, use \texttt{\textbackslash citet} to include the author names in the text, as in: \citet{hochreiter1997long} proposed long short-term memory (LSTM). Use \texttt{\textbackslash citep} to add a reference, as in: We use the standard transformer architecture \citep{trafo}.
+\item An example for tables and figures can be found in Table \ref{tab:dummy} and Figure \ref{fig:dummy}. It is recommended to place captions above tables and below figures.
+\end{itemize}
+
+If you notice any issues with this template, please report to Kazuki Irie (\texttt{kazuki.irie@yale.edu}).
+
+
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=0.5\textwidth]{example-image}
+    \caption{This is a caption for the placeholder figure.}
+    \label{fig:dummy}
+\end{figure}
+
+\begin{table}[t]
+  \caption{Sample table caption. Explain what the table shows and add a key take-away message to the caption.}
+  \label{tab:dummy}
+  \centering
+  \begin{tabular}{lll}
+    \toprule
+    \cmidrule(r){1-3}
+    Name     & Description     & Size ($\mu$m) \\
+    \midrule
+    Dendrite & Input terminal  & $\approx$100 \\
+    Axon     & Output terminal & $\approx$10 \\
+    Soma     & Cell body       & up to $10^6$ \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+
+
+\clearpage
+
+\section*{AI Tool Usage}
+Did you use AI agents to implement the code for your experiment? Did you discuss ideas with them? Did you let them write part of your report? Please report all usage of AI tools here.
+
+As a reminder, while your grade will not be penalized at all for using them, any low-quality AI-generated outputs will naturally not lead to a good grade. Also, \textit{your own scientific understanding, rigor, and personal learning experiences cannot be replaced by AI tools!}
+This section does not count towards the 3-4 page requirement.
+
+% \clearpage
+\bibliography{main}
+\bibliographystyle{unsrtnat}
+
+% \clearpage
+\appendix
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thetable}{S\arabic{table}}
+\setcounter{figure}{0}
+\setcounter{table}{0}
+
+\section*{Technical Supplement: Mathematical Analysis and Extended Experiments}
+
+\section{Ricardian Trade Theory under Competitive Incentives}
+\label{sec:theory}
+
+A multi-agent resource game requires exact analytical benchmarks so empirical coordination failures can be separated from incentives that make trade irrational. We derive the autarky baseline, the Pareto-efficient specialization ceiling, the competitive individual-rationality (IR) price cone, and the coalitional survival threshold for three-agent markets.
+
+\begin{proposition}[Autarky vs.\ Cooperative Efficiency Ceiling]
+\label{prop:ceiling}
+Consider two agents $i \in \{0, 1\}$ over horizon $T \in \mathbb{N}$ with comparative advantage $\kappa \ge 0$. Per step, Agent $0$ gathers $1 + \kappa$ Wood or $1$ Stone, while Agent $1$ gathers $1$ Wood or $1 + \kappa$ Stone. Each house consumes $1$ Wood and $1$ Stone automatically upon availability. In the continuous-relaxation limit ($T \to \infty$), an autarkic agent allocates fraction $f^* = \frac{1}{2+\kappa}$ of gather steps to its advantaged resource and builds $r_{\mathrm{aut}}(\kappa) = \frac{1+\kappa}{2+\kappa}$ houses per step. Full specialization paired with bilateral $1{:}1$ exchange yields $r_{\mathrm{coop}}(\kappa) = \frac{1+\kappa}{2}$ houses per step, giving efficiency ratio $\frac{r_{\mathrm{coop}}(\kappa)}{r_{\mathrm{aut}}(\kappa)} = 1 + \frac{\kappa}{2}$.
+\end{proposition}
+
+\begin{proof}
+Under autarky, an agent allocating fraction $f \in [0, 1]$ of steps to its advantaged resource accumulates $(1+\kappa)f$ advantaged units and $1-f$ disadvantaged units per step. Because Leontief house production $\min(W, S)$ leaves zero unutilized surplus at the optimum, $(1+\kappa)f^* = 1 - f^*$, yielding $f^* = \frac{1}{2+\kappa}$ and rate $r_{\mathrm{aut}}(\kappa) = \frac{1+\kappa}{2+\kappa}$. Under full specialization ($f = 1$), each specialist produces $1+\kappa$ units per step and swaps $\frac{1+\kappa}{2}$ units at price $p = 1$, yielding $\frac{1+\kappa}{2}$ houses per step and ratio $\frac{(1+\kappa)/2}{(1+\kappa)/(2+\kappa)} = 1 + \frac{\kappa}{2}$.
+\end{proof}
+
+At $\kappa = 1$, Proposition~\ref{prop:ceiling} predicts an autarkic specialization index of $f^* = 1/3$ (33.3\%) and a 1.5$\times$ cooperative gain ($1.00$ vs.\ $0.667$ houses per step). Over discrete integer horizon $T = 40$, optimal autarky yields 26 houses per agent, whereas bilateral $1{:}1$ specialization yields 40 houses per agent (autarky efficiency ratio $26/40 = 0.65$). At $\kappa = 0$, the gain vanishes ($1 + \kappa/2 = 1$), providing a zero-gain negative control.
+
+\begin{proposition}[Competitive Individual-Rationality Price Cone]
+\label{prop:staircase}
+Let $p > 0$ denote the exchange price in Stone transferred per unit of Wood, and let step rewards follow $r_i = \Delta h_i - \lambda \Delta h_{-i}$ for $\lambda \in [-1, 1]$ with $\kappa > 0$. A trade at price $p$ strictly improves both agents' myopic step rewards over autarkic self-gathering if and only if $\lambda < 1$ and
+\begin{equation}
+\label{eq:price_cone}
+p_{\min}(\lambda, \kappa) = \frac{1 + \lambda(1+\kappa)}{1 + \kappa + \lambda} < p < \frac{1 + \kappa + \lambda}{1 + \lambda(1+\kappa)} = p_{\max}(\lambda, \kappa),
+\end{equation}
+whenever $1 + \lambda(1+\kappa) > 0$ (and for all $p > 0$ satisfying non-negative net utility when $\lambda \le -\frac{1}{1+\kappa}$).
+\end{proposition}
+
+\begin{proof}
+Measured in gathering-step equivalents, producing $1$ Wood costs Agent $0$ $\frac{1}{1+\kappa}$ steps while self-gathering $p$ Stone saves $p$ steps, giving physical time-saved surplus $g_0(p) = p - \frac{1}{1+\kappa}$. Symmetrically, giving $p$ Stone costs Agent $1$ $\frac{p}{1+\kappa}$ steps while receiving $1$ Wood saves $1$ step, giving $g_1(p) = 1 - \frac{p}{1+\kappa}$. Under competitive coupling $\lambda$, bilateral acceptance requires $g_0(p) - \lambda g_1(p) > 0$ and $g_1(p) - \lambda g_0(p) > 0$. Substituting $g_0(p)$ and $g_1(p)$ into $g_0(p) > \lambda g_1(p)$ gives $p\bigl(1 + \frac{\lambda}{1+\kappa}\bigr) > \lambda + \frac{1}{1+\kappa}$, or $p > \frac{1 + \lambda(1+\kappa)}{1 + \kappa + \lambda}$. Applying the same algebra to $g_1(p) > \lambda g_0(p)$ yields the upper bound in Equation~\eqref{eq:price_cone}. At $\lambda = 1$, $p_{\min}(1, \kappa) = p_{\max}(1, \kappa) = 1$, rendering the strict interval empty.
+\end{proof}
+
+Setting $\kappa = 1$ reduces Equation~\eqref{eq:price_cone} to $\frac{1 + 2\lambda}{2 + \lambda} < p < \frac{2 + \lambda}{1 + 2\lambda}$, which yields three exact contract cutoffs:
+\begin{enumerate}[nosep,leftmargin=1.5em]
+    \item \emph{3:2 contracts} ($p \in \{2/3, 3/2\}$): Setting $\frac{2+\lambda^*}{1+2\lambda^*} = \frac{3}{2}$ gives $\lambda^*_{3:2} = 0.25$. While active, exchanging 80 total units per resource at $3{:}2$ leaves the favored agent with 48 houses and the partner with 32 houses, producing an analytical score inequality of $\frac{|48 - 32|}{48 + 32} = 0.20$.
+    \item \emph{5:4 contracts} ($p \in \{4/5, 5/4\}$): Setting $\frac{2+\lambda^*}{1+2\lambda^*} = \frac{5}{4}$ gives $\lambda^*_{5:4} = 0.50$.
+    \item \emph{1:1 contracts} ($p = 1$): Symmetric exchange remains individually rational across all $\lambda < 1$ and collapses onto autarky at $\lambda^*_{1:1} = 1.00$.
+\end{enumerate}
+
+\textbf{Coalitional Trade Survival in Three-Agent Markets.}
+For $N = 3$ agents, competitive coupling scales against the mean rival gain, $r_i = \Delta h_i - \frac{\lambda}{2}\sum_{j \neq i} \Delta h_j$. Unlike the $N = 2$ zero-sum collapse at $\lambda = 1$, bilateral $1{:}1$ trade between a Stone monopolist (Agent $2$) and a single favored Wood partner (Agent $0$) strictly beats autarky even at $\lambda = 1$: each trading partner builds $\Delta h_0 = \Delta h_2 = 1$ house while the excluded Wood rival gains $\Delta h_1 = 0$ from the exchange, yielding step utility $1 - \frac{1.0}{2}(1 + 0) = +0.5 > 0$ for both coalition members while pushing the excluded rival down to $-0.5$.
+
+\section{Markov Game Mechanics and RL Implementations}
+\label{sec:methods}
+
+Naive multi-agent trade environments introduce two structural confounders: immediate auto-construction can destroy mixed inventories before pending trades clear, and unmasked flattened action spaces create duplicate no-op transitions that inflate policy-gradient variance. We enforce a strict four-stage within-step execution order over $T = 40$ steps:
+\begin{enumerate}[nosep,leftmargin=1.5em]
+    \item \emph{Offer resolution:} Pending offers from step $t-1$ resolve first if the recipient selects \texttt{Accept} and both parties currently hold the required resource quantities. Simultaneous bilateral acceptances both clear if combined inventory permits, allowing up to 2 swaps on a single step (40 swaps per episode at steady state).
+    \item \emph{Resource gathering:} Each agent $i$ increments its chosen resource by its productivity ($1+\kappa$ or $1$).
+    \item \emph{Automatic house construction:} Paired inventory converts immediately via $\Delta h_i = \lfloor \min(W_i, S_i) \rfloor$, decrementing both $W_i$ and $S_i$ by $\Delta h_i$. Executing construction after trade resolution guarantees agents hold pure surplus of one resource without erasing trade receipts prematurely.
+    \item \emph{Offer registration:} For $t < T - 1$, valid proposals register for resolution at $t + 1$; proposals at $t = T - 1$ are masked out because no resolution step follows.
+\end{enumerate}
+
+\textbf{Action Spaces and Invalid-Action Masking.}
+Each agent observes an 18-dimensional normalized ego-centric state vector containing own and partner inventories, own and partner productivities, cumulative houses, remaining normalized horizon $(T-t)/T$, and a one-hot encoding of the partner's pending offer. In standard two-agent markets, actions flatten gathering ($2$ choices), trade proposals ($7$ choices in open mode: \texttt{None}, $1{:}1$, and $3{:}2$ in both directions), and responses ($2$ choices: \texttt{Deny}, \texttt{Accept}) into $|\mathcal{A}| = 28$ discrete actions. In the unrestricted bargaining experiment, proposals span arbitrary integer bundles up to 5 units ($|\mathcal{A}| = 204$), which we test under both a flat categorical head (\emph{Flat PPO}) and an autoregressive multi-discrete policy head (\emph{Factored PPO}) that factors gathering, offer selection, and response conditioning. At every step $t$, boolean mask $m_t \in \{0,1\}^{|\mathcal{A}|}$ sets \texttt{Accept} to false whenever no partner offer is pending or current inventories cannot back the swap, and disables proposals at $t = T - 1$ or beyond maximum post-gather inventory. Masked logits replace invalid entries with $-10^9$ prior to softmax sampling or greedy $\arg\max$.
+
+\begin{table}[!ht]
+\centering
+\caption{Shared network architecture and algorithm hyperparameters across all 500k-step training runs. All learning rates and exploration schedules are calibrated solely at $\lambda = 0, \kappa = 1$ and frozen across every $\lambda$ sweep, fixed-contract regime, and zero-gain control.}
+\label{tab:hyperparams}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+\textbf{Component / Parameter} & \textbf{Double DQN} & \textbf{REINFORCE + Baseline} & \textbf{PPO (Flat \& Factored)} \\
+\midrule
+Backbone MLP & $2 \times 64$ ReLU & $2 \times 64$ Tanh (actor \& critic) & $2 \times 64$ Tanh (actor \& critic) \\
+Discount factor $\gamma$ & 0.99 & 0.99 & 0.99 (GAE $\lambda_{\mathrm{GAE}} = 0.95$) \\
+Optimizer \& learning rate & Adam, $5 \times 10^{-4}$ & Adam, $7 \times 10^{-4}$ & Adam, $3 \times 10^{-4}$ \\
+Rollout / replay sizing & Buffer 50k, batch 128 & 32 episodes (1,280 steps) & 2,048 steps, minibatch 256 \\
+Update cadence & Every 4 steps (2k warmup) & 1 gradient step / batch & 4 epochs / rollout ($\epsilon_{\mathrm{clip}} = 0.2$) \\
+Exploration / regularization & $\epsilon$: $1.0 \to 0.05$ over 300k steps & Entropy coef 0.01 & Entropy coef 0.01 \\
+Target / stabilization & Polyak $\tau = 0.005$, Huber loss & Batch advantage std.\ & Minibatch advantage std., clip 0.5 \\
+Frozen evaluation policy & Masked $\arg\max$ ($\epsilon = 0$) & Stochastic $a \sim \pi_\theta(\cdot \mid s)$ & Stochastic $a \sim \pi_\theta(\cdot \mid s)$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Training and Evaluation Protocol.}
+Table~\ref{tab:hyperparams} summarizes the standardized 500,000-step sample budget (12,500 episodes on single-thread CPU workers) across value-based Double DQN, Monte Carlo REINFORCE with a learned value baseline $V_\phi(s)$, and actor-critic PPO. Our default multi-agent configuration trains independent networks $(\theta_0, \theta_1)$ with fixed specialist roles so partner updates induce genuine environment non-stationarity and role asymmetries remain observable; shared-network self-play (randomized roles per episode) is evaluated separately as an explicit ablation. Every checkpoint is evaluated over 1,000 frozen episodes per seed across 5 random seeds.
+
+\section{Extended Empirical Analysis}
+\label{sec:results}
+
+% NOTE: If you already included Fig 2, Fig 3, or Fig 5 in your 3-page main text,
+% simply comment out the duplicate figure float below and reference the main-text figure number!
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig1_learning_curves.png}
+    \caption{Sample efficiency over 500k environment steps at $\lambda = 0, \kappa = 1$ for (a) independent learners and (b) independent versus shared-network self-play across 5 seeds (median and IQR). PPO reaches 1.00 Oracle efficiency within 120k steps, whereas Double DQN oscillates between 100k and 220k steps under partner non-stationarity and benefits modestly from parameter sharing.}
+    \label{fig:learning_curves}
+\end{figure}
+
+\textbf{Sample Efficiency and Parameter-Sharing Tradeoffs.}
+Figure~\ref{fig:learning_curves}a compares convergence dynamics at $\lambda = 0$. Independent PPO reaches 1.00 median efficiency by 120k steps with near-zero interquartile spread, and batched REINFORCE converges smoothly to 1.00 by 380k steps. Independent Double DQN exhibits non-monotonic Q-value oscillations before settling at 0.96 median efficiency, confirming that stale partner transitions in the replay buffer destabilize off-policy TD targets. Figure~\ref{fig:learning_curves}b tests whether shared-network self-play aids coordination: sharing weights raises Double DQN from 0.96 to 0.98 median efficiency by damping partner drift, whereas Shared REINFORCE learns more slowly than Independent REINFORCE between 200k and 350k steps because a single network must condition role-inverted policies on productivity observations.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig2_open_market_paradigms.png}
+    \caption{Open-market (a) efficiency, (b) specialization index, and (c) completed trades per episode across $\lambda \in [-1, 1]$ for independent PPO, REINFORCE, and Double DQN (5 seeds). All three paradigms sustain near-optimal efficiency until $\lambda \ge 0.75$ before collapsing onto the 0.65 autarky floor and 0.33 specialization baseline at $\lambda = 1.0$, while moderate competition ($\lambda \ge 0.25$) eliminates bulk 3:2 swaps in favor of 40 bilateral 1:1 trades.}
+    \label{fig:open_market}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig3_staircase_phase_transition.png}
+    \caption{Fixed-contract validation of Proposition~\ref{prop:staircase} using independent PPO across restricted exchange menus ($3{:}2$, $5{:}4$, and $1{:}1$) over $\lambda \in [0, 1]$ (5 seeds). Trade volume and market efficiency collapse onto the 0.65 autarky baseline immediately ahead of each analytical threshold ($\lambda^*_{3:2} = 0.25$, $\lambda^*_{5:4} = 0.50$, and $\lambda^*_{1:1} = 1.00$).}
+    \label{fig:staircase}
+\end{figure}
+
+\textbf{Phase Transitions, Altruistic Price Indifference, and Symmetry Enforcement.}
+In an open contract menu, $1{:}1$ dominance masks when asymmetric contracts become individually irrational against autarky. Isolating each exchange ratio in Figure~\ref{fig:staircase} confirms Proposition~\ref{prop:staircase}: Fixed $3{:}2$ drops from 16 trades (1.00 efficiency) to autarky just below $\lambda^*_{3:2} = 0.25$, Fixed $5{:}4$ drops from 9 trades (0.99 efficiency) onto 0.65 efficiency by $\lambda^*_{5:4} = 0.50$, and Fixed $1{:}1$ holds 40 trades until $\lambda = 0.95$ before plunging to 0 trades at $\lambda^*_{1:1} = 1.00$. The slight leftward shift of the $3{:}2$ and $5{:}4$ empirical transitions relative to continuous myopic theory reflects discount penalty $\gamma = 0.99$ and multi-step integer hoarding delay.
+
+Combining Figures~\ref{fig:open_market} and~\ref{fig:diagnostics}a--b exposes a sharp behavioral asymmetry between pro-social ($\lambda < 0$) and moderately competitive ($\lambda \in [0.25, 0.95]$) markets. Under pro-social coupling $\lambda \in [-0.75, -0.25]$, agents maintain 1.00 total efficiency and 1.00 specialization, yet completed trades drop to 16 per episode and outcome inequality plateaus at exactly 0.20 (Figure~\ref{fig:diagnostics}b). Because $r_i = \Delta h_i + |\lambda|\Delta h_{-i}$ rewards partner house construction, agents are nearly indifferent to transferring surplus via bulk $3{:}2$ swaps (which still convert all 80 Wood and 80 Stone into a 48-to-32 house split). Once $\lambda$ crosses $\lambda^*_{3:2} = 0.25$, the disadvantaged specialist rejects $3{:}2$ offers, snapping the $1{:}1$ trade share to 1.00 (Figure~\ref{fig:diagnostics}a), driving inequality strictly to 0.00, and holding 40 symmetric trades per episode until the zero-sum cliff at $\lambda = 1.00$.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig4_multiagent_dynamics.png}
+    \caption{Multi-agent market structure diagnostics: (a) zero-shot stranger cross-play efficiency across independently trained paradigms at $\lambda = 0$, (b) $N = 3$ Stone monopolist house distribution and $2{:}1$ markup share, and (c) $\kappa = 0$ comparative-advantage control. Independently trained paradigms coordinate at 0.84--0.90 mean (0.90--0.98 median) cross-play efficiency, while the $N = 3$ Stone monopolist extracts 40--42 houses and excludes one Wood rival down to the 26-house autarky floor even at $\lambda = 1.0$.}
+    \label{fig:multiagent}
+\end{figure}
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.98\linewidth]{fig5_unrestricted_bargaining.png}
+    \caption{Unrestricted integer-bundle bargaining ($|\mathcal{A}| = 204$): (a) market efficiency vs.\ $\lambda$, (b) emergent clearing prices overlaid on the theoretical IR cone of Equation~\eqref{eq:price_cone}, and (c) $\lambda = 0$ learning curves. Flat PPO stalls at 0.87 efficiency under combinatorial action explosion, whereas Factored PPO restores 0.99 convergence and funnels clearing prices strictly inside $(p_{\min}(\lambda), p_{\max}(\lambda))$ toward $1{:}1$ as $\lambda \to 1$.}
+    \label{fig:unrestricted}
+\end{figure}
+
+\textbf{Cross-Play Conventions, Monopolist Exclusion, and Unrestricted Bargaining.}
+Figure~\ref{fig:multiagent}a pairs frozen Wood and Stone specialists trained under distinct algorithms and seeds at $\lambda = 0$. Off-diagonal stranger pairings preserve 0.84--0.90 mean (0.90--0.98 median) efficiency, showing that value-based and policy-gradient learners discover a mutually compatible $1{:}1$ exchange norm rather than idiosyncratic private signals; REINFORCE self-cross-play scores lowest (0.74 mean, 0.91 median) because several $\lambda = 0$ REINFORCE seeds locked onto $3{:}2$ conventions incompatible with $1{:}1$ partners. In the $N = 3$ asymmetric market (Figure~\ref{fig:multiagent}b), the Stone monopolist forms an exclusive bilateral coalition with one favored Wood specialist (40--42 vs.\ 34--36 houses), extracts a 15\% share of $2{:}1$ markup trades at $\lambda = 0.0$, leaves the excluded Wood rival near the 26-house autarky baseline, and sustains coalitional trade at $\lambda = 1.0$ exactly as predicted by the three-player relative-reward derivation. In the $\kappa = 0$ control (Figure~\ref{fig:multiagent}c), removing comparative advantage cuts completed trades from 20--30+ down to $\sim$8 costless-indifference swaps driven by the 0.01 entropy bonus (with zero gain over solo gathering). Expanding the action space to 204 unrestricted bundle actions (Figure~\ref{fig:unrestricted}) bottlenecks Flat PPO at 0.87 efficiency behind Double DQN (0.97), whereas Factored PPO reaches 0.99 within 150k steps and confines empirical clearing prices inside the theoretical IR cone across all $\lambda > 0$.
+
+\begin{figure}[!ht]
+    \centering
+    \includegraphics[width=0.95\linewidth]{figS1_supplement_diagnostics.png}
+    \caption{Supplementary diagnostics across $\lambda$: (a) $1{:}1$ share of completed open-market trades, (b) score inequality $\frac{|h_0 - h_1|}{h_0 + h_1}$, (c) independent vs.\ shared-network efficiency at $\lambda \in \{0.00, 0.40, 0.85\}$, and (d) midgame ($t \in [1, 35]$) vs.\ endgame ($t \in [36, 39]$) trade rates for PPO. Crossing $\lambda^*_{3:2} = 0.25$ collapses score inequality from the exact 0.20 $3{:}2$ plateau to 0.00, while horizon-conditioned masking prevents premature midgame defection prior to the masked final proposal step.}
+    \label{fig:diagnostics}
+\end{figure}
+
+\begin{table}[!ht]
+\centering
+\caption{Quantitative summary of frozen 1,000-episode evaluations (median across 5 seeds) in the two-agent open market ($\kappa = 1, T = 40$; Oracle = 80 total houses, Autarky = 52 total houses / 0.65 efficiency). PPO holds full cooperative efficiency and 0.00 inequality through $\lambda = 0.85$, whereas Double DQN and REINFORCE begin degrading toward autarky between $\lambda = 0.60$ and $\lambda = 0.85$.}
+\label{tab:summary}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Algorithm} & $\boldsymbol{\lambda = -0.50}$ & $\boldsymbol{\lambda = 0.00}$ & $\boldsymbol{\lambda = 0.25}$ & $\boldsymbol{\lambda = 0.60}$ & $\boldsymbol{\lambda = 0.85}$ & $\boldsymbol{\lambda = 1.00}$ \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Market Efficiency (Total Houses / Oracle)}} \\
+\textbf{PPO (Independent)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.65 \\
+REINFORCE + Baseline & \textbf{1.00} & \textbf{1.00} & 0.99 & 0.99 & 0.97 & \textbf{0.68} \\
+Double DQN & \textbf{1.00} & 0.96 & \textbf{1.00} & 0.98 & 0.88 & 0.67 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Specialization Index (Fraction Advantaged Gather; Autarky = 0.33)}} \\
+\textbf{PPO (Independent)} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & \textbf{1.00} & 0.35 \\
+REINFORCE + Baseline & \textbf{1.00} & \textbf{1.00} & 0.99 & 0.99 & 0.97 & 0.43 \\
+Double DQN & \textbf{1.00} & 0.95 & \textbf{1.00} & 0.98 & 0.78 & 0.35 \\
+\midrule
+\multicolumn{7}{@{}l}{\emph{Completed Trades per Episode \& Score Inequality $|h_0 - h_1| / (h_0 + h_1)$}} \\
+\textbf{PPO (Independent)} & 16.0 (0.20) & \textbf{40.0} (\textbf{0.00}) & \textbf{40.0} (\textbf{0.00}) & \textbf{40.0} (\textbf{0.00}) & \textbf{40.0} (\textbf{0.00}) & 0.0 (\textbf{0.00}) \\
+REINFORCE + Baseline & 16.0 (0.20) & 16.0 (0.20) & 39.6 (\textbf{0.00}) & 39.2 (\textbf{0.00}) & 37.8 (\textbf{0.00}) & 7.5 (0.01) \\
+Double DQN & 19.0 (0.18) & 23.0 (0.09) & \textbf{40.0} (\textbf{0.00}) & 38.0 (\textbf{0.00}) & 29.0 (\textbf{0.00}) & 1.0 (\textbf{0.00}) \\
+\bottomrule
+\end{tabular}
+\end{table}
+% =========================================================================
+% === END APPENDIX ========================================================
+% =========================================================================
+
+\end{document}
